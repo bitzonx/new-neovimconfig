@@ -1,0 +1,41 @@
+-- Local fallback palette, available even before the theme plugin downloads.
+vim.cmd('highlight clear')
+vim.g.colors_name = 'midnight'
+vim.o.background = 'dark'
+local groups = {
+  Normal = { fg = '#c0caf5' },
+  NormalFloat = { fg = '#c0caf5' },
+  Comment = { fg = '#7f8caa', italic = true },
+  Constant = { fg = '#ff9e64' },
+  String = { fg = '#9ece6a' },
+  Character = { fg = '#9ece6a' },
+  Number = { fg = '#ff9e64' },
+  Boolean = { fg = '#ff9e64' },
+  Identifier = { fg = '#c0caf5' },
+  Function = { fg = '#7aa2f7', bold = true },
+  Statement = { fg = '#bb9af7' },
+  Operator = { fg = '#89ddff' },
+  Keyword = { fg = '#bb9af7', italic = true },
+  PreProc = { fg = '#7dcfff' },
+  Type = { fg = '#2ac3de' },
+  Special = { fg = '#7dcfff' },
+  Delimiter = { fg = '#a9b1d6' },
+  LineNr = { fg = '#636da6' },
+  CursorLineNr = { fg = '#ff9e64', bold = true },
+  Visual = { bg = '#364a82' },
+  Search = { fg = '#1a1b26', bg = '#e0af68' },
+  IncSearch = { fg = '#1a1b26', bg = '#ff9e64' },
+  Pmenu = { fg = '#c0caf5', bg = '#24283b' },
+  PmenuSel = { fg = '#c0caf5', bg = '#364a82', bold = true },
+  FloatBorder = { fg = '#7aa2f7' },
+  StatusLine = { fg = '#7aa2f7', bg = '#24283b' },
+  Directory = { fg = '#7aa2f7' },
+  Title = { fg = '#7dcfff', bold = true },
+  Error = { fg = '#f7768e' },
+  DiagnosticError = { fg = '#f7768e' },
+  DiagnosticWarn = { fg = '#e0af68' },
+  DiagnosticInfo = { fg = '#7dcfff' },
+  DiagnosticHint = { fg = '#1abc9c' },
+  MatchParen = { fg = '#ff9e64', bold = true, underline = true },
+}
+for group, values in pairs(groups) do vim.api.nvim_set_hl(0, group, values) end
